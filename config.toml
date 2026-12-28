@@ -1,0 +1,60 @@
+# HADES settings. Anything left out uses the defaults in hades/config.py.
+# Put personal settings (your name, vocabulary, microphone) in config.local.toml next to
+# this file: it overrides this one and is git-ignored.
+
+[assistant]
+name = "HADES"
+user_name = ""                 # what HADES calls you
+confirm_risky = true           # ask before deleting, moving, renaming, organizing, shutting down
+conversation_window_s = 10.0   # keep listening this long after a reply, no wake word needed
+chime = true
+
+[wake]
+engine = "whisper"             # "whisper" or "openwakeword"
+require_prefix = false         # true = only "Hey HADES" wakes it, not "HADES" alone
+openwakeword_model = ""        # e.g. "models/hey_hades.onnx" once you've trained one
+threshold = 0.5
+
+[audio]
+device = -1                    # -1 = default microphone
+min_rms = 0.006                # tune with:  python run_hades.py --mic-test
+silence_s = 0.8                # pause that ends a command
+max_command_s = 15.0
+
+[stt]
+model = "small.en"             # understands your commands: accurate with names and email addresses
+wake_model = "base.en"         # listens for "Hey HADES": fast, runs on every sound
+beam_size = 2                  # 1 = fastest, 3 = most careful
+vocabulary = []                # names, places, words HADES should expect, e.g. ["Priya", "Chennai"] (contacts are added automatically)
+
+[llm]
+provider = "ollama"            # "none" = built-in commands only
+model = "qwen2.5:3b"           # ollama pull qwen2.5:3b
+vision_model = "moondream"     # for "what's on my screen"; "llava" is more detailed but slower
+prefer_rules = true
+
+[tts]
+engine = "auto"                # "auto" = Piper neural voice if installed, else Windows; "piper" or "sapi"
+piper_voice = "en_US-ryan-medium"  # get more with:  python run_hades.py --get-voice en_GB-alan-medium
+voice = ""                     # Windows voice, e.g. "David" or "Zira"; list with:  python run_hades.py --voices
+rate = 1
+
+[hotkeys]
+talk = "ctrl+alt+h"            # push-to-talk: HADES listens right away, no wake word. "" = off
+type = "ctrl+alt+k"            # type a command instead of speaking it. "" = off
+
+[web]
+browser = "default"            # "default", "chrome", "edge", "firefox", "brave"
+engine = "system"              # "playwright" = HADES opens sites in its own Edge window it can fully control
+playwright_channel = "msedge"  # "msedge" or "chrome": which installed browser Playwright drives
+
+[email]
+provider = "gmail"             # "gmail", "outlook", "outlook work", or "default" (Windows mail app)
+gmail_account = 0              # 0 = first signed-in Google account, 1 = second...
+
+[paths]
+screenshots = ""               # empty = Pictures\HADES
+search_roots = []              # empty = your user folders plus other drives, e.g. ["D:/", "~/Documents"]
+
+[memory]
+log_history = false            # true = keep a log of your commands so HADES learns your frequent ones

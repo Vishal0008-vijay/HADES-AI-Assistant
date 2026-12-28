@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Personal data: memory, logs (transcripts!), voice models, browser profile
+data/
+config.local.toml
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db

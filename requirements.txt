@@ -1,0 +1,13 @@
+numpy>=1.26
+sounddevice>=0.4.6
+faster-whisper>=1.0.0
+pywin32>=306
+psutil>=5.9
+pyautogui>=0.9.54
+pyperclip>=1.8
+Pillow>=10.0
+requests>=2.31
+send2trash>=1.8
+pystray>=0.19
+uiautomation>=2.0
+piper-tts>=1.3
